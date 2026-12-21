@@ -45,7 +45,7 @@ weekly hours — and shows every guess before using it. Seven assumptions per pa
 savings, income, expenses, monthly investment, expected return, extra hours, downside risk) feed
 the Monte Carlo engine and recalculate on every slider move. Paths compare
 side by side on money, surplus, runway, free time, risk, skills and goal momentum; any path can be
-pinned as a saved future, and a saved scenario reopens at `/futures/[id]` for re-tuning.
+pinned as a saved future, and a saved scenario reopens at `/futures/view/?id=<decision id>` for re-tuning.
 
 Phase 3 ships the simulation engine: 2,000 seeded runs per path, shown as P10 / P50 / P90 bands
 with the assumptions each band was built from.
@@ -201,10 +201,26 @@ pinned `saved_futures` store the metrics they were saved with;
 
 ## Hosted app
 
-The app is published at **<https://life-os-3mtfaa.freebuff.site>** (preview build:
+The full app is published at **<https://life-os-3mtfaa.freebuff.site>** (preview build:
 <https://life-os-3mtfaa-preview.freebuff.site>). Open it on a phone, then use “Add to Home
 Screen” to install it. Sign in with the same email on your phone and your laptop: the account's
 decisions, diary and photos are served from the site's database, so they appear on both.
+
+### GitHub Pages (static)
+
+**<https://n1k1tha-dotcom.github.io/life-simulator/>**
+
+A static copy is hosted on GitHub Pages. The workflow `.github/workflows/pages.yml` builds it
+on every push to `main` and deploys it. GitHub Pages serves files only, so this copy has no
+account server:
+
+- Simulations, pinned futures, the diary and the PWA install work, and everything is saved in
+  the browser (`localStorage`) on that device.
+- Accounts created on the Pages copy stay on that device. Cross-device sync (the same account
+  on phone and laptop) needs the freebuff.site deploy.
+
+Build it locally with `bun run build:pages` (output: `out/`, base path `/life-simulator`, with
+`app/api` moved aside for the build).
 
 ## Notes
 
