@@ -2,6 +2,8 @@
 
 > Your life. Multiple possibilities. One decision at a time.
 
+**Live app:** <https://life-os-3mtfaa.freebuff.site>
+
 LIFE/OS is a mobile-first decision simulator and private visual diary. Describe a decision,
 compare two or three possible futures under adjustable assumptions, then keep a magazine-style
 record of what actually happened.
