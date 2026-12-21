@@ -8,6 +8,7 @@ import { moduleIcon } from "@/components/ModuleIcon";
 import { horizonLabel } from "@/components/RecentSimulations";
 import { formatDate, formatINRCompact } from "@/lib/format";
 import { MODULES } from "@/lib/types";
+import { futureHref } from "@/lib/site";
 
 const BUILT_NOW = [
   {
@@ -93,7 +94,7 @@ export default function FuturesPage() {
             return (
               <Link
                 key={decision.id}
-                href={`/futures/${decision.id}`}
+                href={futureHref(decision.id)}
                 className="glass glass-hover block p-4"
               >
                 <div className="flex items-start gap-3">
@@ -187,7 +188,7 @@ export default function FuturesPage() {
                       {future.horizonMonths} months · saved {formatDate(future.createdAt)}
                     </span>
                     <Link
-                      href={`/futures/${future.decisionId}`}
+                      href={futureHref(future.decisionId)}
                       className="text-[11px] text-rust/80 transition hover:text-rust"
                     >
                       Open comparison
@@ -230,7 +231,7 @@ export default function FuturesPage() {
         </ul>
         {sorted[0] ? (
           <Link
-            href={`/futures/${sorted[0].id}`}
+            href={futureHref(sorted[0].id)}
             className="mt-4 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-rust transition hover:text-brick"
           >
             Open {sorted[0].title} to branch it <ChevronRight size={13} />

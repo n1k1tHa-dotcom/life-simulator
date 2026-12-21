@@ -8,6 +8,7 @@ import { Tile } from "@/components/ui/Tile";
 import { YouAreHere } from "@/components/ui/YouAreHere";
 import { createAccount, getSessionAccount, signInLocal } from "@/lib/accounts";
 import { loadStore } from "@/lib/store";
+import { go } from "@/lib/site";
 
 type Mode = "signin" | "signup";
 
@@ -24,12 +25,12 @@ export default function LoginPage() {
     const account = getSessionAccount();
     if (!account) return;
     const hasProfile = Boolean(loadStore(account.id)?.profile);
-    window.location.replace(hasProfile ? "/home" : "/onboarding");
+    go(hasProfile ? "/home/" : "/onboarding/");
   }, []);
 
   function enter(accountId: string) {
     const hasProfile = Boolean(loadStore(accountId)?.profile);
-    window.location.replace(hasProfile ? "/home" : "/onboarding");
+    go(hasProfile ? "/home/" : "/onboarding/");
   }
 
   async function submit(event: React.FormEvent) {
@@ -158,7 +159,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => {
-              window.location.href = loadStore(null)?.profile ? "/home" : "/onboarding";
+              go(loadStore(null)?.profile ? "/home/" : "/onboarding/");
             }}
             className="pill pill-ghost w-full"
           >

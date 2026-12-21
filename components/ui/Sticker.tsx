@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { withBase } from "@/lib/site";
 
 export type StickerName =
   | "trail"
@@ -157,7 +158,7 @@ export function Sticker({
           style={{ transform: "rotate(-4deg)" }}
         />
         <Image
-          src={source}
+          src={withBase(source)}
           alt=""
           width={size}
           height={size}

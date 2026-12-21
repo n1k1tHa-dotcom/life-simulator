@@ -1,4 +1,7 @@
 /* LIFE/OS service worker — conservative static caching only. */
+// The scope is the folder the app is served from: "/" on freebuff.site,
+// "/life-simulator/" on GitHub Pages.
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const CACHE = "lifeos-static-v2";
 
 self.addEventListener("install", (event) => {
@@ -6,7 +9,13 @@ self.addEventListener("install", (event) => {
     caches
       .open(CACHE)
       .then((cache) =>
-        cache.addAll(["/", "/manifest.webmanifest", "/icon.svg", "/icon-192.png", "/icon-512.png"])
+        cache.addAll([
+          `${BASE}/`,
+          `${BASE}/manifest.webmanifest`,
+          `${BASE}/icon.svg`,
+          `${BASE}/icon-192.png`,
+          `${BASE}/icon-512.png`,
+        ])
       )
       .catch(() => undefined)
   );
@@ -30,7 +39,10 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Immutable build assets: cache-first.
-  if (url.pathname.startsWith("/_next/static/") || /\.(svg|png|jpg|jpeg|webp|woff2?)$/.test(url.pathname)) {
+  if (
+    url.pathname.startsWith(`${BASE}/_next/static/`) ||
+    /\.(svg|png|jpg|jpeg|webp|woff2?)$/.test(url.pathname)
+  ) {
     event.respondWith(
       caches.match(request).then(
         (hit) =>

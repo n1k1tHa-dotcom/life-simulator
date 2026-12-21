@@ -23,6 +23,7 @@ import {
   formatMonthYear,
   timeGreeting,
 } from "@/lib/format";
+import { futureHref } from "@/lib/site";
 import type { ModuleKey } from "@/lib/types";
 
 const MODULE_TILES: Array<{
@@ -231,7 +232,7 @@ export default function HomePage() {
                 <p className="mt-2 line-clamp-2 max-w-[38ch] text-[12px] leading-relaxed text-ink-soft">
                   &ldquo;{latest.question}&rdquo;
                 </p>
-                <Link href={`/futures/${latest.id}`} className="pill pill-primary mt-4">
+                <Link href={futureHref(latest.id)} className="pill pill-primary mt-4">
                   Pick up the trail <ArrowRight size={15} />
                 </Link>
               </div>
@@ -431,7 +432,7 @@ export default function HomePage() {
               {recent.map((decision, index) => (
                 <li key={decision.id}>
                   <Link
-                    href={`/futures/${decision.id}`}
+                    href={futureHref(decision.id)}
                     className="flex min-h-[62px] items-center gap-3 py-3 transition-colors hover:text-rust"
                   >
                     <span

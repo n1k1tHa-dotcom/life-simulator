@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/lib/app-context";
 import { ServiceWorker } from "@/components/ServiceWorker";
+import { withBase } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   description:
     "Your life. Multiple possibilities. One decision at a time. Explore your life as a trail you can walk before you choose.",
   applicationName: "LIFE/OS",
-  manifest: "/manifest.webmanifest",
+  manifest: withBase("/manifest.webmanifest"),
   appleWebApp: {
     capable: true,
     title: "LIFE/OS",
@@ -40,11 +41,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
-      { url: "/icon.svg", sizes: "any", type: "image/svg+xml" },
+      { url: withBase("/icon-192.png"), sizes: "192x192", type: "image/png" },
+      { url: withBase("/icon-512.png"), sizes: "512x512", type: "image/png" },
+      { url: withBase("/icon.svg"), sizes: "any", type: "image/svg+xml" },
     ],
-    apple: [{ url: "/apple-icon-180.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: withBase("/apple-icon-180.png"), sizes: "180x180", type: "image/png" }],
   },
   other: {
     "mobile-web-app-capable": "yes",

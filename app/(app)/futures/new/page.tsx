@@ -16,6 +16,7 @@ import {
   projectPath,
 } from "@/lib/engine";
 import { formatINRCompact } from "@/lib/format";
+import { futureHref } from "@/lib/site";
 import { defaultTitleFor, interpretDecision, type Interpretation } from "@/lib/interpret";
 import {
   PATH_COLORS,
@@ -201,7 +202,7 @@ function Composer({ profile }: { profile: Profile }) {
       });
     });
 
-    router.replace(`/futures/${created.decision.id}`);
+    router.replace(futureHref(created.decision.id));
   }
 
   return (

@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 import { moduleIcon } from "@/components/ModuleIcon";
 import { formatDate } from "@/lib/format";
 import type { Decision } from "@/lib/types";
+import { futureHref } from "@/lib/site";
 
 export function horizonLabel(months: number): string {
   if (months % 12 === 0 && months >= 12) {
@@ -39,7 +40,7 @@ export function RecentSimulations({ decisions }: { decisions: Decision[] }) {
             return (
               <Link
                 key={decision.id}
-                href={`/futures/${decision.id}`}
+                href={futureHref(decision.id)}
                 className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-white/[0.03]"
               >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-white/65">

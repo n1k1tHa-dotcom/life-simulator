@@ -23,6 +23,7 @@ import {
   signOutRemote,
 } from "./sync";
 import { seedStoreContent } from "./seed";
+import { go } from "./site";
 import { syncProfile } from "./supabase";
 import type {
   Decision,
@@ -589,7 +590,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     stateRef.current = null;
     setState(null);
     // A full navigation wins the race with the layout's no-profile redirect.
-    window.location.replace("/login");
+    go("/login/");
   }, []);
 
   const value = useMemo<AppContextValue>(

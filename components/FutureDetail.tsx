@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, Pin, Plus, Trash2 } from "lucide-react";
 import { useApp } from "@/lib/app-context";
 import { ComparePanel } from "@/components/ComparePanel";
@@ -21,15 +21,7 @@ import { MODULES, type Path, type Profile } from "@/lib/types";
 const HORIZONS = [6, 12, 24, 36, 60];
 const PATH_LABELS = ["Path A", "Path B", "Path C"];
 
-export default function DecisionDetailPage() {
-  const { ready, profile } = useApp();
-  const params = useParams<{ id: string }>();
-  if (!ready || !profile) return null;
-  const id = typeof params?.id === "string" ? params.id : "";
-  return <DecisionDetail profile={profile} id={id} />;
-}
-
-function DecisionDetail({ profile, id }: { profile: Profile; id: string }) {
+export function FutureDetail({ profile, id }: { profile: Profile; id: string }) {
   const router = useRouter();
   const {
     decisions,

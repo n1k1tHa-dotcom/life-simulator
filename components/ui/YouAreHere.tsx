@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBase } from "@/lib/site";
 
 export function YouAreHere({
   label = true,
@@ -12,7 +13,7 @@ export function YouAreHere({
   return (
     <span className={`inline-flex items-center gap-2 text-ink ${className}`}>
       <Image
-        src="/stickers/pin.webp"
+        src={withBase("/stickers/pin.webp")}
         alt=""
         width={size}
         height={size}
