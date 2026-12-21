@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   accountForToken,
   bearerToken,
+  corsHeaders,
   database,
   isSameOriginRequest,
   MAX_STORE_BODY,
@@ -12,8 +13,11 @@ import {
 
 export const dynamic = "force-dynamic";
 
-function json(body: unknown, status = 200): NextResponse {
-  return NextResponse.json(body, { status, headers: { "cache-control": "no-store" } });
+function json(request: Request, body: unknown, status = 200): NextResponse {
+  return NextResponse.json(body, {
+    status,
+    headers: { "cache-control": "no-store", ...corsHeaders(request) },
+  });
 }
 
 async function signedIn(request: Request) {
@@ -26,33 +30,42 @@ async function signedIn(request: Request) {
   return { db, account };
 }
 
+/** Preflight for the GitHub Pages copy and any other allowed origin. */
+export function OPTIONS(request: Request) {
+  return new NextResponse(null, { status: 204, headers: corsHeaders(request) });
+}
+
 export async function GET(request: Request) {
   const session = await signedIn(request);
-  if (!session) return json({ error: "unauthorized" }, 401);
-  return json({ store: await readStore(session.db, session.account.id) });
+  if (!session) return json(request, { error: "unauthorized" }, 401);
+  return json(request, { store: await readStore(session.db, session.account.id) });
 }
 
 export async function POST(request: Request) {
-  if (!isSameOriginRequest(request)) return json({ error: "forbidden" }, 403);
+  if (!isSameOriginRequest(request)) return json(request, { error: "forbidden" }, 403);
 
   const session = await signedIn(request);
-  if (!session) return json({ error: "unauthorized" }, 401);
+  if (!session) return json(request, { error: "unauthorized" }, 401);
 
   const raw = await request.text();
   if (raw.length > MAX_STORE_BODY) {
-    return json({ error: "too-large", message: "This account holds too much data to sync." }, 413);
+    return json(
+      request,
+      { error: "too-large", message: "This account holds too much data to sync." },
+      413
+    );
   }
 
   let body: unknown = null;
   try {
     body = JSON.parse(raw);
   } catch {
-    return json({ error: "bad-request" }, 400);
+    return json(request, { error: "bad-request" }, 400);
   }
 
   const store = normalizeStoreInput((body as { store?: unknown } | null)?.store);
-  if (!store) return json({ error: "bad-request" }, 400);
+  if (!store) return json(request, { error: "bad-request" }, 400);
 
   const result = await writeStore(session.db, session.account.id, store);
-  return json({ ok: true, skippedMedia: result.skippedMedia });
+  return json(request, { ok: true, skippedMedia: result.skippedMedia });
 }

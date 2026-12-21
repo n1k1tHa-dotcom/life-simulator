@@ -212,15 +212,22 @@ decisions, diary and photos are served from the site's database, so they appear 
 
 A static copy is hosted on GitHub Pages. The workflow `.github/workflows/pages.yml` builds it
 on every push to `main` and deploys it. GitHub Pages serves files only, so this copy has no
-account server:
+account server of its own. Sign up, sign in and sync use the account server on the
+freebuff.site deploy (`NEXT_PUBLIC_API_BASE`), which allows the Pages origin
+(`https://n1k1tha-dotcom.github.io`) through CORS:
 
-- Simulations, pinned futures, the diary and the PWA install work, and everything is saved in
-  the browser (`localStorage`) on that device.
-- Accounts created on the Pages copy stay on that device. Cross-device sync (the same account
-  on phone and laptop) needs the freebuff.site deploy.
+- Press **Sign up** on the welcome screen to create an account. The same email and password
+  open the same decisions, diary and photos on every device, on both the Pages copy and
+  freebuff.site.
+- Each device still keeps a copy in the browser (`localStorage`), so the app works offline.
+  Signing in offline opens that local copy.
+- The account email, salted password hash, session tokens and store live in the D1 database
+  on the freebuff.site deploy.
 
 Build it locally with `bun run build:pages` (output: `out/`, base path `/life-simulator`, with
-`app/api` moved aside for the build).
+`app/api` moved aside for the build). The Pages build sets `NEXT_PUBLIC_API_BASE` to
+`https://life-os-3mtfaa.freebuff.site`. To allow other origins, set `ALLOWED_ORIGINS`
+(comma-separated) on the account server.
 
 ## Notes
 

@@ -1,7 +1,6 @@
-import { adoptGuestStore, newId, saveStore } from "./store";
+import { adoptGuestStore, saveStore } from "./store";
 import { hashPassword, randomSalt } from "./password";
 import { adoptRemote, getSyncAuth, setSyncAuth, signInRemote, signUpRemote } from "./sync";
-import { STATIC_SITE } from "./site";
 
 /**
  * Accounts. The email and the salted PBKDF2 hash live on the app's own server
@@ -83,25 +82,6 @@ export async function createAccount(input: {
   }
 
   const salt = randomSalt();
-
-  // Static GitHub Pages build: no account server, so the account lives in
-  // this browser only. It still has a salted password hash for local sign-in.
-  if (STATIC_SITE) {
-    const id = newId("usr_");
-    const account: Account = {
-      id,
-      name: input.name.trim() || email.split("@")[0] || "Explorer",
-      email,
-      salt,
-      hash: await hashPassword(input.password, salt),
-      createdAt: new Date().toISOString(),
-    };
-    remember(account);
-    adoptGuestStore(account);
-    window.localStorage.setItem(SESSION_KEY, account.id);
-    return account;
-  }
-
   const outcome = await signUpRemote({
     name: input.name,
     email,
@@ -139,16 +119,6 @@ export async function signInLocal(emailInput: string, password: string): Promise
   // Fast local check first, so a wrong password never reaches the server.
   if (local && (await hashPassword(password, local.salt)) !== local.hash) {
     throw new Error("That password does not match.");
-  }
-
-  if (STATIC_SITE) {
-    if (!local) {
-      throw new Error(
-        "No account with that email on this device. Create an account instead."
-      );
-    }
-    window.localStorage.setItem(SESSION_KEY, local.id);
-    return local;
   }
 
   const remote = await signInRemote(email, password);
@@ -198,7 +168,6 @@ export async function signInLocal(emailInput: string, password: string): Promise
 
 /** Attach an account that still only lives in this browser to the server. */
 export async function restoreSync(account: Account): Promise<boolean> {
-  if (STATIC_SITE) return false;
   if (getSyncAuth()?.accountId === account.id) return true;
   const outcome = await adoptRemote(account);
   if (outcome?.status !== "ok") return false;

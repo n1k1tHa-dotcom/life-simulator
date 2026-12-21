@@ -24,8 +24,8 @@ export default function WelcomePage() {
       <header className="flex items-center justify-between gap-3">
         <Logo href="/" />
         <div className="flex items-center gap-2">
-          <Link href="/login" className="pill pill-ghost hidden sm:inline-flex">
-            Sign in
+          <Link href="/login/?mode=signup" className="pill pill-ghost">
+            Sign up
           </Link>
           <Link href="/onboarding" className="pill pill-primary">
             Start <ArrowRight size={15} />

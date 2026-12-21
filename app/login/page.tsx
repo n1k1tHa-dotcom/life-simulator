@@ -22,6 +22,9 @@ export default function LoginPage() {
 
   // Someone already signed in goes straight to their work.
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("mode") === "signup") {
+      setMode("signup");
+    }
     const account = getSessionAccount();
     if (!account) return;
     const hasProfile = Boolean(loadStore(account.id)?.profile);
@@ -85,7 +88,7 @@ export default function LoginPage() {
                   mode === option ? "bg-surface text-ink shadow-[0_1px_3px_rgba(43,29,23,0.12)]" : "text-ink-soft"
                 }`}
               >
-                {option === "signin" ? "Sign in" : "Create account"}
+                {option === "signin" ? "Sign in" : "Sign up"}
               </button>
             ))}
           </div>

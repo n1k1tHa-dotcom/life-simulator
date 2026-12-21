@@ -170,16 +170,49 @@ export function bearerToken(request: Request): string | null {
   return token || null;
 }
 
-/** Writes only ever come from the app's own pages. */
+/** Origins other than the app's own host that may call the account API. */
+const EXTRA_ALLOWED_ORIGINS = ["https://n1k1tha-dotcom.github.io"];
+
+function allowedOrigins(): string[] {
+  const fromEnv = (process.env.ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return [...EXTRA_ALLOWED_ORIGINS, ...fromEnv];
+}
+
+/** Writes only ever come from the app's own pages or the GitHub Pages copy. */
 export function isSameOriginRequest(request: Request): boolean {
   const origin = request.headers.get("origin");
   if (!origin) return true; // no cookies are used, so a missing origin is safe
   try {
     const host = request.headers.get("host") ?? new URL(request.url).host;
-    return new URL(origin).host === host;
+    if (new URL(origin).host === host) return true;
+    return allowedOrigins().includes(origin);
   } catch {
     return false;
   }
+}
+
+/** CORS headers for the allowed browser origins; empty for everyone else. */
+export function corsHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get("origin");
+  if (!origin) return {};
+  const host = request.headers.get("host") ?? new URL(request.url).host;
+  let allowed = false;
+  try {
+    allowed = new URL(origin).host === host || allowedOrigins().includes(origin);
+  } catch {
+    allowed = false;
+  }
+  if (!allowed) return {};
+  return {
+    "access-control-allow-origin": origin,
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers": "content-type, authorization",
+    "access-control-max-age": "86400",
+    vary: "Origin",
+  };
 }
 
 // ── the store ───────────────────────────────────────────────────────────────

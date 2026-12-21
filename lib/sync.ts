@@ -1,4 +1,5 @@
 import { hashPassword } from "./password";
+import { apiUrl } from "./site";
 import type { StoreShape } from "./types";
 
 /**
@@ -83,7 +84,7 @@ interface Rpc<T> {
 
 async function rpc<T>(path: string, init: RequestInit): Promise<Rpc<T> | null> {
   try {
-    const response = await fetch(path, { cache: "no-store", ...init });
+    const response = await fetch(apiUrl(path), { cache: "no-store", ...init });
     const data = (await response.json().catch(() => null)) as T | null;
     return { ok: response.ok, status: response.status, data };
   } catch {
@@ -241,7 +242,7 @@ export async function signOutRemote(): Promise<void> {
   if (!auth) return;
   const init = post({ action: "signout" }, auth.token);
   try {
-    await fetch("/api/account", { ...init, keepalive: true });
+    await fetch(apiUrl("/api/account"), { ...init, keepalive: true });
   } catch {
     // Signing out locally is enough.
   }

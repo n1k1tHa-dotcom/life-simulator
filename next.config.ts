@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
         env: {
           NEXT_PUBLIC_BASE_PATH: `/${pagesRepo}`,
           NEXT_PUBLIC_STATIC_SITE: "1",
+          // No server of its own on Pages: accounts live on the freebuff.site
+          // deploy, which allows this origin through CORS.
+          NEXT_PUBLIC_API_BASE: "https://life-os-3mtfaa.freebuff.site",
         },
       }
     : {}),
